@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verid — Live Meeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="brand">
+        <svg class="brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span class="brand-name">Verid</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/live-check" class="nav-link">Live Check</a>
+        <a href="/meeting" class="nav-link is-current">Live Meeting</a>
+      </nav>
+      <div class="nav-right">
+        <span id="roomStatusBadge" class="badge badge-muted">Lobby</span>
+        <button id="copyInviteBtn" class="btn btn-secondary hidden" type="button">Copy Guest Link</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band hero-band-compact">
+    <div class="hero-inner">
+      <h1 class="hero-title">Host-monitored live meeting.</h1>
+      <p class="hero-subtitle">
+        Real-time video call with randomized timed guest challenges and passive voice anti-spoofing.
+      </p>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <!-- Lobby View -->
+    <section id="lobbySection" class="composer-card meeting-lobby">
+      <div class="lobby-grid">
+        <div class="lobby-panel">
+          <h2 class="section-heading">Start as host</h2>
+          <p class="service-row-text">
+            Create a private verification room, share the guest invite link, and monitor
+            live liveness challenges and passive voice samples during the call.
+          </p>
+          <button id="createRoomBtn" class="btn btn-primary-active" type="button">Create Meeting (Host)</button>
+        </div>
+
+        <div class="lobby-panel lobby-panel-bone">
+          <h2 class="section-heading">Join as guest</h2>
+          <p class="service-row-text">
+            Enter a room code shared by your host (for example, <code>verid-4829</code>).
+          </p>
+          <form id="joinRoomForm" class="join-form">
+            <input
+              id="joinRoomInput"
+              class="log-search"
+              type="text"
+              placeholder="Enter room code (e.g. verid-1234)"
+              required
+            />
+            <button class="btn btn-secondary" type="submit">Join Meeting</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Meeting View -->
+    <section id="activeMeetingSection" class="composer-card hidden">
+      <div class="grid-layout">
+        <section class="camera-panel">
+          <div class="meeting-stage">
+            <video id="remoteVideo" class="remote-video" autoplay playsinline></video>
+            <div id="remotePlaceholder" class="remote-placeholder">
+              Waiting for peer to join the call...
+            </div>
+            <video id="localVideo" class="local-pip" autoplay playsinline muted></video>
+
+            <div id="meetingChallengeOverlay" class="meeting-challenge-overlay hidden">
+              <div class="mt-task-top">
+                <span id="overlayTaskText">Challenge</span>
+                <span id="overlayTaskTimer" class="mt-task-timer">15s</span>
+              </div>
+              <div class="mt-task-progress">
+                <div id="overlayProgressFill" class="mt-task-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="call-controls">
+            <button id="toggleMicBtn" class="btn btn-secondary" type="button">Mute Mic</button>
+            <button id="toggleCamBtn" class="btn btn-secondary" type="button">Hide Camera</button>
+            <button id="leaveCallBtn" class="btn btn-secondary" type="button">Leave Call</button>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <!-- Host Controls -->
+          <section id="hostControlsCard" class="feature-card hidden">
+            <div class="card-header">
+              <h3 class="card-title">Host Challenge Controls</h3>
+              <label class="auto-toggle">
+                <input id="autoRandomToggle" type="checkbox" checked />
+                <span>Auto-random</span>
+              </label>
+            </div>
+            <div class="host-btn-grid">
+              <button id="sendRandomBtn" class="btn btn-primary-active" type="button">Send Random</button>
+              <button class="btn btn-secondary btn-cat" data-cat="facial" type="button">Facial</button>
+              <button class="btn btn-secondary btn-cat" data-cat="fingers" type="button">Show Fingers</button>
+              <button class="btn btn-secondary btn-cat" data-cat="speech" type="button">Say Digits</button>
+            </div>
+            <form id="customPromptForm" class="custom-prompt-form">
+              <input
+                id="customPromptInput"
+                class="log-search"
+                type="text"
+                placeholder="Custom phrase for guest to say..."
+              />
+              <button class="btn btn-secondary" type="submit">Send</button>
+            </form>
+          </section>
+
+          <!-- Guest Task Status -->
+          <section id="guestTaskCard" class="feature-card hidden">
+            <div class="card-header">
+              <h3 class="card-title">Current Verification Task</h3>
+              <span id="guestTaskBadge" class="badge badge-muted">Standby</span>
+            </div>
+            <p id="guestTaskInstruction" class="result-summary">
+              Stay on camera. Random timed tasks and passive voice checks will appear automatically.
+            </p>
+            <div id="guestLiveMetric" class="micro-label"></div>
+          </section>
+
+          <!-- Live Trust & Voice Monitor -->
+          <section class="result-card">
+            <div class="card-header">
+              <h3 class="card-title">Live Trust &amp; Voice Monitor</h3>
+              <span id="voiceMonitorStatus" class="verdict-cell verdict-pass">
+                <span class="verdict-dot" aria-hidden="true"></span>
+                <span id="voiceMonitorText">Monitoring</span>
+              </span>
+            </div>
+            <div id="meetingEventFeed" class="meeting-feed">
+              <div class="challenge-empty">Events and passive voice samples will appear here.</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/meeting.js"></script>
+</body>
+</html>
