@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.db
+liveness-check/data/*.db
+.env
+*.log
+.agents/
+skills-lock.json
