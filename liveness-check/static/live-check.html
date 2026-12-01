@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verid — Live Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="brand">
+        <svg class="brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span class="brand-name">Verid</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/live-check" class="nav-link is-current">Live Check</a>
+        <a href="/meeting" class="nav-link">Live Meeting</a>
+      </nav>
+      <div class="nav-right">
+        <span id="timerBadge" class="badge badge-muted">Ready</span>
+        <button id="startBtn" class="btn btn-primary-active" type="button">Start Liveness Check</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero-band hero-band-compact">
+    <div class="hero-inner">
+      <h1 class="hero-title">Live Liveness Check.</h1>
+      <p class="hero-subtitle">
+        Complete three randomized challenges to verify real human presence.
+      </p>
+    </div>
+  </section>
+
+  <main id="live-stage" class="main-wrap">
+    <section class="composer-card">
+      <div class="grid-layout">
+        <section class="camera-panel">
+          <div class="camera-stage">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="statusBanner" class="status-banner status-idle">
+              Click "Start Liveness Check" to enable camera and begin
+            </div>
+          </div>
+
+          <div class="telemetry-bar" aria-label="Live facial telemetry">
+            <div class="metric">
+              <span class="metric-label">Faces</span>
+              <span id="metricFaces" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Yaw</span>
+              <span id="metricYaw" class="metric-value">0.0°</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">EAR</span>
+              <span id="metricEar" class="metric-value">0.00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Blinks</span>
+              <span id="metricBlinks" class="metric-value">0 / 2</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Jaw</span>
+              <span id="metricMar" class="metric-value">0.00</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="feature-card">
+            <div class="card-header">
+              <h3 class="card-title">Challenge Sequence</h3>
+              <span id="sessionIdLabel" class="micro-label">No active session</span>
+            </div>
+            <ol id="challengeList" class="challenge-list">
+              <li class="challenge-empty">Start a session to receive 3 randomized challenges.</li>
+            </ol>
+          </section>
+
+          <section class="result-card">
+            <div class="card-header">
+              <h3 class="card-title">Verification Result</h3>
+              <span id="verdictBadge" class="badge badge-muted">Pending</span>
+            </div>
+            <p id="resultSummary" class="result-summary">
+              Complete all 3 challenges before the timer expires.
+            </p>
+            <div id="confidenceWrap" class="confidence-wrap hidden">
+              <div class="confidence-row">
+                <span class="micro-label">Overall Confidence</span>
+                <span id="confidenceValue" class="metric-value">0%</span>
+              </div>
+              <div class="mic-meter">
+                <div id="confidenceFill" class="mic-meter-fill"></div>
+              </div>
+              <ul id="breakdownList" class="breakdown-list"></ul>
+              <div id="forensicPanel" class="forensic-panel hidden"></div>
+            </div>
+            <div id="audioHud" class="audio-hud hidden">
+              <div class="audio-hud-row">
+                <span class="micro-label">Mic Level</span>
+                <button id="finishSpeakingBtn" class="btn btn-secondary btn-compact" type="button">Finish Speaking</button>
+              </div>
+              <div class="mic-meter">
+                <div id="micMeterFill" class="mic-meter-fill"></div>
+              </div>
+              <div id="transcriptPreview" class="micro-label">Listening for spoken digits...</div>
+            </div>
+            <div id="snapshotStrip" class="snapshot-strip"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="attempt-log" class="log-section">
+      <div class="log-header">
+        <div>
+          <h2 class="section-heading">Attempt Log</h2>
+          <p class="section-subtitle">Server-verified liveness checks and blocked replay attempts</p>
+        </div>
+        <div class="log-controls">
+          <input
+            id="logSearchInput"
+            class="log-search"
+            type="search"
+            placeholder="Search session or reason..."
+            aria-label="Search attempt log"
+          />
+          <div class="filter-group" role="group" aria-label="Filter attempts">
+            <button class="btn btn-filter is-active" data-verdict="" type="button">All</button>
+            <button class="btn btn-filter" data-verdict="PASS" type="button">PASS</button>
+            <button class="btn btn-filter" data-verdict="FAIL" type="button">FAIL</button>
+          </div>
+          <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV</button>
+          <button id="refreshLogBtn" class="btn btn-secondary" type="button">Refresh</button>
+          <button id="clearLogBtn" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="log-summary-strip" aria-label="Attempt log summary">
+        <div class="log-stat">
+          <span class="micro-label">Total attempts</span>
+          <span id="statTotalAttempts" class="log-stat-val">0</span>
+        </div>
+        <div class="log-stat">
+          <span class="micro-label">Pass rate</span>
+          <span id="statPassRate" class="log-stat-val">—</span>
+        </div>
+        <div class="log-stat">
+          <span class="micro-label">Avg confidence</span>
+          <span id="statAvgConfidence" class="log-stat-val">—</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table class="attempt-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Session</th>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>Voice Check</th>
+                <th>Details / Failure Reason</th>
+              </tr>
+            </thead>
+            <tbody id="attemptTableBody">
+              <tr>
+                <td colspan="6" class="attempt-empty">Loading attempt log...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
