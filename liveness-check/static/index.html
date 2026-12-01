@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verid — Verify what's real.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="brand">
+        <svg class="brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span class="brand-name">Verid</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/" class="nav-link is-current">Home</a>
+        <a href="/live-check" class="nav-link">Live Check</a>
+        <a href="/meeting" class="nav-link">Live Meeting</a>
+      </nav>
+      <div class="nav-right">
+        <a href="/live-check" class="btn btn-primary-active">Start Live Check</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <!-- Asymmetric Split Hero: Editorial Copy + Interactive Verification Specimen -->
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <h1 class="home-h1">Verify what's real.</h1>
+        <p class="home-lead">
+          Confirm a real human is on the other end of any call or transaction using live facial,
+          gesture, and voice checks.
+        </p>
+        <div class="home-cta-group">
+          <a href="/live-check" class="btn btn-primary-active">Start Live Check</a>
+          <a href="/meeting" class="btn btn-secondary">Host a Live Meeting</a>
+        </div>
+      </div>
+
+      <div class="specimen-composer hero-animate-specimen" aria-label="Verification session preview">
+        <div class="specimen-viewport">
+          <canvas id="hero3dCanvas" class="specimen-canvas"></canvas>
+
+          <div class="specimen-frame-top">
+            <span class="specimen-status">
+              <span class="signal-dot" aria-hidden="true"></span>
+              Active session
+            </span>
+            <span class="specimen-timer">LIVE 3D</span>
+          </div>
+
+          <div class="specimen-prompt-bar">
+            <span id="specimenPromptText">Challenge: Turn head left</span>
+            <span id="specimenStatusTag" class="specimen-pass-tag">Yaw +0.74</span>
+          </div>
+        </div>
+
+        <div class="specimen-meta-row">
+          <div class="specimen-meta-cell">
+            <span class="specimen-meta-key">Visual Liveness</span>
+            <span class="specimen-meta-val">Passed</span>
+          </div>
+          <div class="specimen-meta-cell">
+            <span class="specimen-meta-key">Voice Sample</span>
+            <span class="specimen-meta-val">Natural speech</span>
+          </div>
+          <div class="specimen-meta-cell">
+            <span class="specimen-meta-key">Session Token</span>
+            <span class="specimen-meta-val">Single-use</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#services" class="hero-scroll-cue">Scroll to explore</a>
+    </section>
+
+    <!-- Editorial Service Rows -->
+    <section id="services" class="service-band" aria-label="Services">
+      <div class="service-row">
+        <div class="service-row-copy">
+          <h2 class="home-h2">Self-service live check</h2>
+          <p class="service-row-text">
+            Verify any user before a high-risk action. Each session issues a fresh,
+            time-limited sequence of head turns, distinct blinks, and spoken digits.
+          </p>
+          <a href="/live-check" class="btn btn-secondary">Open Live Check</a>
+        </div>
+        <div id="selfServicePreview" class="service-row-panel panel-bone ss-preview-card">
+          <div class="ss-header">
+            <span class="ss-title">Session preview</span>
+            <span id="ssStatusText" class="ss-status">Step 1 of 3</span>
+          </div>
+
+          <div class="ss-steps">
+            <button type="button" class="panel-row ss-step is-active" data-step="0">
+              <span class="ss-step-left">
+                <span class="ss-icon ss-icon-yaw" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 14 4 9l5-5" />
+                    <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11" />
+                  </svg>
+                </span>
+                <span>Turn head left</span>
+              </span>
+              <span class="panel-state">Tracking yaw...</span>
+            </button>
+
+            <button type="button" class="panel-row ss-step" data-step="1">
+              <span class="ss-step-left">
+                <span class="ss-icon ss-icon-eye" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </span>
+                <span>Blink twice</span>
+              </span>
+              <span class="panel-state">Pending</span>
+            </button>
+
+            <button type="button" class="panel-row ss-step" data-step="2">
+              <span class="ss-step-left">
+                <span class="ss-voice-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span id="ssDigitsLabel">Read digits: 7 3 9 1</span>
+              </span>
+              <span class="panel-state">Pending</span>
+            </button>
+          </div>
+
+          <div class="ss-confidence-box">
+            <div class="ss-confidence-head">
+              <span>Confidence score</span>
+              <span id="ssConfidencePct" class="ss-confidence-pct">18%</span>
+            </div>
+            <div class="ss-confidence-track">
+              <div id="ssConfidenceFill" class="ss-confidence-fill"></div>
+            </div>
+            <div id="ssLogNote" class="ss-log-note">Awaiting all 3 proofs...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-row-copy">
+          <h2 class="home-h2">Host-monitored live meetings</h2>
+          <p class="service-row-text">
+            Run 1-on-1 video calls where Verid challenges the guest at random with timed
+            facial, speech, or finger-count tasks while sampling audio in the background.
+          </p>
+          <a href="/meeting" class="btn btn-secondary">Launch Live Meeting</a>
+        </div>
+        <div id="meetingPreview" class="service-row-panel panel-air mt-preview-card">
+          <div class="ss-header">
+            <span class="ss-title">Live call monitor</span>
+            <span id="mtModeTag" class="ss-status">Auto-challenge active</span>
+          </div>
+
+          <div class="mt-call-stage">
+            <div class="mt-guest-scene">
+              <!-- Minimal Guest Avatar (turns head / nods / blinks / speaks) -->
+              <svg id="mtGuestAvatar" class="mt-guest-svg" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+                <circle cx="42" cy="30" r="16" stroke="rgba(255,255,255,0.34)" stroke-width="1.5" />
+                <path d="M16 74c0-14.359 11.641-26 26-26s26 11.641 26 26" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+                <circle class="mt-eye" cx="36" cy="28" r="2" fill="#5bf6bb" />
+                <circle class="mt-eye" cx="48" cy="28" r="2" fill="#5bf6bb" />
+                <path class="mt-mouth" d="M37 36c3 2.5 7 2.5 10 0" stroke="#00d0ff" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+
+              <!-- Minimal Hand Gesture Indicator (supports 1-4 raised fingers) -->
+              <svg id="mtHandIcon" class="mt-hand-svg" width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="14" y="24" width="20" height="16" rx="5" stroke="#5bf6bb" stroke-width="1.6" />
+                <line class="mt-finger" x1="17" y1="24" x2="17" y2="11" stroke="#5bf6bb" stroke-width="2" stroke-linecap="round" />
+                <line class="mt-finger" x1="22" y1="24" x2="22" y2="8" stroke="#5bf6bb" stroke-width="2" stroke-linecap="round" />
+                <line class="mt-finger" x1="27" y1="24" x2="27" y2="9" stroke="#5bf6bb" stroke-width="2" stroke-linecap="round" />
+                <line class="mt-finger" x1="32" y1="24" x2="32" y2="13" stroke="#5bf6bb" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Host PiP Tile -->
+            <div class="mt-host-pip" aria-hidden="true">
+              <span class="mt-pip-label">Host</span>
+            </div>
+
+            <!-- Timed Challenge Overlay -->
+            <div class="mt-task-bar">
+              <div class="mt-task-top">
+                <span id="mtTaskText">Task: Show 4 fingers</span>
+                <span id="mtTaskTimer" class="mt-task-timer">12s</span>
+              </div>
+              <div class="mt-task-progress">
+                <div id="mtTaskProgressFill" class="mt-task-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-feed">
+            <div class="panel-row">
+              <span>Challenge status</span>
+              <span id="mtChallengeState" class="panel-state state-ok">4 fingers verified</span>
+            </div>
+            <div class="panel-row">
+              <span class="ss-step-left">
+                <span id="mtVoiceBars" class="ss-voice-bars is-sampling" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span>Passive voice sample</span>
+              </span>
+              <span id="mtVoiceState" class="panel-state state-ok">Natural · 93%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sequential 3-Step Verification Flow -->
+    <section class="sequence-band" aria-label="Verification process">
+      <h2 class="home-h2 sequence-heading">How verification works</h2>
+      <div class="sequence-grid">
+        <div class="sequence-step">
+          <span class="sequence-num">1</span>
+          <h3 class="sequence-title">Issue a one-time challenge</h3>
+          <p class="sequence-text">
+            The server creates a 60-second session with randomized prompts so pre-recorded video
+            cannot be replayed.
+          </p>
+        </div>
+        <div class="sequence-step">
+          <span class="sequence-num">2</span>
+          <h3 class="sequence-title">Capture face and voice proof</h3>
+          <p class="sequence-text">
+            In-browser landmark tracking measures head yaw, blinks, and hand gestures while
+            recording uncompressed PCM audio.
+          </p>
+        </div>
+        <div class="sequence-step">
+          <span class="sequence-num">3</span>
+          <h3 class="sequence-title">Score and log the verdict</h3>
+          <p class="sequence-text">
+            The backend combines visual proof, spoken-digit match, and acoustic anti-spoofing
+            into a confidence score saved to SQLite.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">Verid</span>
+      <span class="footer-note">Multimodal Human Liveness &amp; Identity Verification</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/static/hero3d.js"></script>
+  <script type="module" src="/static/showcase.js"></script>
+</body>
+</html>
